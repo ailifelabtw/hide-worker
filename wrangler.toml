@@ -1,0 +1,13 @@
+name = "hide"
+main = "src/index.js"
+compatibility_date = "2026-05-01"
+
+# KV namespace（先用現有那個，id 從 Cloudflare dashboard → KV → 找 RATE_KV 那個 namespace 的 ID 貼上）
+# 取得指令： npx wrangler kv:namespace list
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Secrets — 不要寫在這，用以下指令設：
+#   npx wrangler secret put ANTHROPIC_KEY
+# 已在 Cloudflare 後台設過的 secret 不會被覆蓋
